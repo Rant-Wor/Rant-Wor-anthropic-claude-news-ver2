@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthropic & Claude — ข่าวสำคัญ 2026</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Light Anthropic-style earth tone palette */
+      --bg-page:      #FAF7F2;       /* warm off-white page background */
+      --bg-header:    #F0E8DA;       /* warm tan header */
+      --card-bg:      #FFFFFF;       /* white cards */
+      --card-hover:   #FDF9F4;       /* very light cream on hover */
+      --sidebar-bg:   #EDE4D5;       /* tan sidebar / section bg */
+
+      --accent:       #C17B3F;       /* warm terracotta/brown accent */
+      --accent-light: #D4915A;       /* lighter terracotta */
+      --accent-dark:  #8B5A2B;       /* deep brown */
+      --accent-btn:   #B8692E;       /* button brown */
+      --accent-btn-hover: #9A5422;
+
+      --text-dark:    #2B1A0E;       /* deep brown for headings */
+      --text-body:    #4A3728;       /* medium warm brown for body */
+      --text-muted:   #7A6050;       /* muted warm brown */
+      --text-tag:     #8B5A2B;       /* tag text */
+
+      --border:       rgba(160, 110, 65, 0.18);
+      --border-card:  rgba(180, 130, 80, 0.15);
+      --shadow:       rgba(80, 40, 10, 0.08);
+      --shadow-hover: rgba(80, 40, 10, 0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: 'Segoe UI', 'Noto Sans Thai', system-ui, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(160deg, #E8D8C0 0%, #F0E4CC 40%, #EDD9B8 100%);
+      border-bottom: 2px solid rgba(180,120,60,0.25);
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 0%, rgba(193,123,63,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .header-badge {
+      display: inline-block;
+      background: var(--accent-dark);
+      color: #FAF7F2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.3rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+    }
+    header h1 span { color: var(--accent); }
+    header p.subtitle {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 560px;
+      margin: 0 auto;
+      opacity: 0.85;
+    }
+    .header-date {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Anthropic-style top bar ── */
+    .top-bar {
+      background: var(--text-dark);
+      height: 4px;
+      width: 100%;
+    }
+
+    /* ── Layout ── */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Cards grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      padding: 1.6rem 1.5rem 1.4rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(193,123,63,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px var(--shadow-hover);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .card-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sidebar-bg);
+      color: var(--accent-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(139,90,43,0.2);
+    }
+    .card-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tag);
+      background: #F2E8DA;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid rgba(193,123,63,0.2);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.65rem;
+      line-height: 1.35;
+    }
+    .card-body {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      flex: 1;
+      margin-bottom: 1.2rem;
+      line-height: 1.72;
+    }
+    .card-body strong { color: var(--text-dark); font-weight: 600; }
+
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-btn);
+      color: #FAF7F2;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background 0.18s;
+      align-self: flex-start;
+      letter-spacing: 0.01em;
+    }
+    .read-btn:hover { background: var(--accent-btn-hover); }
+    .read-btn .arrow { font-size: 0.88rem; }
+
+    /* ── Featured card (article 1) ── */
+    .card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FDF5E8 0%, #FAF0DC 100%);
+      border: 1px solid rgba(193,123,63,0.25);
+      flex-direction: row;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .card.featured .card-content { flex: 1; }
+    .card.featured h2 { font-size: 1.3rem; }
+    .card.featured .card-body { font-size: 0.92rem; }
+    .card.featured .featured-stripe {
+      width: 4px;
+      background: var(--accent);
+      border-radius: 4px;
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .card.featured { flex-direction: column; }
+      .card.featured .featured-stripe { width: 100%; height: 4px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 2.5rem 0;
+    }
+
+    /* ── References section ── */
+    .references-section {
+      background: var(--sidebar-bg);
+      border: 1px solid rgba(160,110,65,0.2);
+      border-radius: 12px;
+      padding: 2rem 2rem 1.8rem;
+      margin-top: 1rem;
+    }
+    .references-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .references-section h2::before { content: '📚'; font-size: 1rem; }
+    .ref-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.85rem 1.5rem;
+    }
+    .ref-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.83rem;
+    }
+    .ref-num {
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 20px;
+      flex-shrink: 0;
+    }
+    .ref-list a {
+      color: var(--text-body);
+      text-decoration: none;
+      line-height: 1.45;
+      transition: color 0.18s;
+    }
+    .ref-list a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      background: #F5EFE5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="header-badge">รายงานพิเศษ · มีนาคม 2026</div>
+  <h1>Anthropic &amp; <span>Claude</span><br>ข่าวสำคัญแห่งปี</h1>
+  <p class="subtitle">10 เหตุการณ์ที่กำหนดทิศทางของ AI ในยุคสมัย — จากการรั่วไหลสู่โลก, ไปจนถึงการต่อสู้ในชั้นศาล</p>
+  <div class="header-date">อัปเดต: 28 มีนาคม 2026</div>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+  <div class="section-label">ข่าวเด่น 10 อันดับ</div>
+
+  <div class="cards-grid">
+
+    <!-- 1. Claude Mythos Leak (Featured) -->
+    <article class="card featured">
+      <div class="featured-stripe"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <div class="card-num">1</div>
+          <span class="card-tag">Exclusive · Leak</span>
+        </div>
+        <h2>การรั่วไหลครั้งใหญ่: Anthropic กำลังทดสอบ "Claude Mythos" โมเดลขั้นพลังสูงสุด</h2>
+        <p class="card-body">
+          เกิดข้อผิดพลาดด้านการกำหนดค่าในระบบ CMS ของ Anthropic ทำให้ร่างเอกสารภายใน
+          เกือบ 3,000 รายการถูกเปิดเผยต่อสาธารณะชั่วคราว นักวิจัยด้านความปลอดภัยค้นพบร่างบล็อกที่บรรยายถึง
+          <strong>"Claude Mythos"</strong> หรือชื่อภายในว่า <strong>Capybara</strong> — โมเดลที่ถูกกำหนดให้เป็น
+          ระดับสูงสุดเหนือ Opus, Sonnet และ Haiku ทั้งหมด ด้วยผลทดสอบที่สูงกว่าทุกโมเดลที่เคยมีมา
+          Anthropic ยืนยันว่ากำลังทดสอบกับลูกค้ากลุ่มเล็กในช่วง early access
+        </p>
+        <a class="read-btn" href="https://fortune.com/2026/03/26/anthropic-says-testing-mythos-powerful-new-ai-model-after-data-leak-reveals-its-existence-step-change-in-capabilities/" target="_blank" rel="noopener">
+          อ่านต้นฉบับ <span class="arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 2. Mythos Cybersecurity Risks -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">2</div>
+        <span class="card-tag">Cybersecurity</span>
+      </div>
+      <h2>Mythos: ภัยคุกคามด้าน Cybersecurity ที่ "ไม่เคยมีมาก่อน"</h2>
+      <p class="card-body">
+        เอกสารที่รั่วไหลระบุว่า Claude Mythos <strong>"นำหน้าโมเดล AI ใดๆ อย่างมากในด้านความสามารถทางไซเบอร์"</strong>
+        และ "กำลังจะก่อให้เกิดคลื่นของโมเดลที่สามารถโจมตีช่องโหว่ได้รวดเร็วกว่าความสามารถในการป้องกัน"
+        ข่าวนี้ทำให้หุ้นในกลุ่ม cybersecurity ร่วงลงทันที เนื่องจากนักลงทุนกังวลถึงผลกระทบต่ออุตสาหกรรม
+      </p>
+      <a class="read-btn" href="https://fortune.com/2026/03/27/anthropic-leaked-ai-mythos-cybersecurity-risk/" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 3. IPO Plans -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">3</div>
+        <span class="card-tag">Business · IPO</span>
+      </div>
+      <h2>Anthropic เตรียม IPO ตุลาคม 2026 คาดระดมทุนกว่า $60 พันล้าน</h2>
+      <p class="card-body">
+        รายงานจาก Bloomberg ระบุ Anthropic กำลังเจรจาเบื้องต้นกับ Goldman Sachs, JPMorgan
+        และ Morgan Stanley เพื่อ <strong>IPO ในไตรมาส 4 ของปี 2026</strong>
+        บริษัทมีมูลค่าล่าสุด $380 พันล้าน หลังปิด Series G มูลค่า $30 พันล้านในเดือน กุมภาพันธ์ที่ผ่านมา
+        โดยคาดว่ารายได้ประจำปีกำลังเข้าใกล้ $14–20 พันล้าน
+      </p>
+      <a class="read-btn" href="https://www.cnbc.com/video/2026/03/27/anthropic-eyes-october-ipo---reports.html" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 4. Computer Use / Dispatch -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">4</div>
+        <span class="card-tag">Product · Agentic AI</span>
+      </div>
+      <h2>Claude ควบคุมคอมพิวเตอร์ของคุณได้แล้ว — พร้อม Dispatch บนมือถือ</h2>
+      <p class="card-body">
+        Anthropic เปิดตัวฟีเจอร์ <strong>Computer Use</strong> ใน Claude — ช่วยให้ Claude คลิก,
+        เลื่อน, เปิดไฟล์ และใช้เบราว์เซอร์บน Mac ได้โดยตรง ไม่ต้องตั้งค่าเพิ่มเติม
+        ควบคู่กับ <strong>Dispatch</strong> ที่ช่วยให้ผู้ใช้สั่งงานจากสมาร์ทโฟน แล้วไปดูผลลัพธ์บน
+        desktop ได้ทันที ฟีเจอร์นี้เป็น research preview สำหรับ Pro และ Max subscribers
+      </p>
+      <a class="read-btn" href="https://claude.com/blog/dispatch-and-computer-use" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 5. Court Ruling -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">5</div>
+        <span class="card-tag">Legal · Policy</span>
+      </div>
+      <h2>ศาลสหรัฐฯ บล็อกคำสั่งทรัมป์ที่แบน Claude จากหน่วยงานรัฐบาลกลาง</h2>
+      <p class="card-body">
+        ผู้พิพากษา Rita F. Lin ออกคำสั่งคุ้มครองชั่วคราว ระงับการบังคับใช้คำสั่งของ Trump
+        ที่ห้ามหน่วยงานรัฐบาลกลางใช้ Claude พร้อมทั้งระงับการที่กระทรวงกลาโหมตราหน้า Anthropic
+        ว่าเป็น <strong>"ความเสี่ยงต่อ Supply Chain"</strong>
+        ศาลระบุว่าการจัดประเภทดังกล่าว "น่าจะผิดกฎหมาย และไม่มีเหตุผลเพียงพอ"
+      </p>
+      <a class="read-btn" href="https://techcrunch.com/2026/03/26/anthropic-wins-injunction-against-trump-administration-over-defense-department-saga/" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 6. Partner Network -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">6</div>
+        <span class="card-tag">Enterprise · Partners</span>
+      </div>
+      <h2>Claude Partner Network: Anthropic ลงทุน $100 ล้านสนับสนุนพันธมิตรองค์กร</h2>
+      <p class="card-body">
+        เปิดตัวเมื่อ 12 มีนาคม 2026 — <strong>Claude Partner Network</strong> รวบรวมบริษัทอย่าง
+        Accenture, Deloitte, Cognizant และ Infosys เป็น anchor partners
+        Anthropic ทุ่ม $100 ล้านสำหรับปีนี้ และวางแผนขยายทีม partner-facing เพิ่มขึ้น 5 เท่า
+        พร้อมเปิดตัวใบรับรอง <em>Claude Certified Architect</em> สำหรับนักพัฒนา
+      </p>
+      <a class="read-btn" href="https://www.anthropic.com/news/claude-partner-network" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 7. Cowork Research Preview -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">7</div>
+        <span class="card-tag">Product · Desktop</span>
+      </div>
+      <h2>Claude Cowork: AI สำหรับ Knowledge Workers บน Desktop ใน Research Preview</h2>
+      <p class="card-body">
+        เปิดตัว 12 มกราคม 2026 — <strong>Claude Cowork</strong> คือ desktop app ที่ออกแบบสำหรับ
+        ผู้ที่ไม่ใช่นักพัฒนา ช่วยให้ Claude ทำงานข้ามไฟล์, โฟลเดอร์ และแอปพลิเคชัน
+        โดยไม่ต้องให้ผู้ใช้ประสานงานแต่ละขั้นตอน ล่าสุดได้รับ <strong>Projects feature</strong>
+        สำหรับจัดการบริบทและงานในพื้นที่เดียว
+      </p>
+      <a class="read-btn" href="https://claude.com/blog/cowork-research-preview" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 8. Claude Code Auto Mode -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">8</div>
+        <span class="card-tag">Developer · Coding</span>
+      </div>
+      <h2>Claude Code Auto Mode: เขียนโค้ดได้เองโดยไม่ต้องคอยอนุมัติทุกขั้นตอน</h2>
+      <p class="card-body">
+        เปิดตัว 24 มีนาคม 2026 — <strong>Auto Mode</strong> ให้ Claude Code ตัดสินใจดำเนินการ
+        ที่ปลอดภัยได้โดยอัตโนมัติ โดยมี classifier ตรวจสอบแต่ละ tool call ก่อนรัน
+        หากพบความเสี่ยง (เช่น การลบไฟล์หมู่ หรือ prompt injection) จะถูกบล็อกทันที
+        เปิดใช้งานด้วย <code style="background:#F2E8DA;padding:1px 5px;border-radius:3px;font-size:0.82em;color:var(--accent-dark);">claude --enable-auto-mode</code> ใน CLI
+      </p>
+      <a class="read-btn" href="https://techcrunch.com/2026/03/24/anthropic-hands-claude-code-more-control-but-keeps-it-on-a-leash/" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 9. Accenture Cybersecurity -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">9</div>
+        <span class="card-tag">Partnership · Security</span>
+      </div>
+      <h2>Accenture &amp; Anthropic เปิดตัว Cyber.AI แพลตฟอร์มรักษาความปลอดภัยองค์กร</h2>
+      <p class="card-body">
+        ประกาศในงาน RSA Conference 25 มีนาคม 2026 — <strong>Cyber.AI</strong> ขับเคลื่อนด้วย Claude
+        ช่วยให้องค์กรเปลี่ยน SOC จากความเร็วมนุษย์ไปสู่ AI-driven อย่างต่อเนื่อง
+        ผลทดสอบภายใน: เวลา scan ลดลงจาก 3–5 วันเป็น <strong>ไม่ถึง 1 ชั่วโมง</strong>
+        coverage ด้านความปลอดภัยเพิ่มจาก 10% เป็นกว่า 80%
+      </p>
+      <a class="read-btn" href="https://newsroom.accenture.com/news/2026/accenture-and-anthropic-team-to-help-organizations-secure-scale-ai-driven-cybersecurity-operations" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+    <!-- 10. Economic Index -->
+    <article class="card">
+      <div class="card-meta">
+        <div class="card-num">10</div>
+        <span class="card-tag">Research · Economics</span>
+      </div>
+      <h2>Anthropic Economic Index: AI ช่วยลดเวลาทำงานลงเฉลี่ย 80% ใน 1 งาน</h2>
+      <p class="card-body">
+        รายงานล่าสุด (มีนาคม 2026) ของ <strong>Anthropic Economic Index</strong> วิเคราะห์
+        100,000 บทสนทนา พบว่า AI ลดเวลาทำงานเฉลี่ย <strong>80%</strong> ต่อ task
+        หากนำไปใช้งานในวงกว้างภายใน 10 ปี อาจเพิ่มการเติบโตของผลิตภาพแรงงานในสหรัฐฯ
+        ได้ถึง <strong>1.8% ต่อปี</strong>
+      </p>
+      <a class="read-btn" href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">
+        อ่านต้นฉบับ <span class="arrow">→</span>
+      </a>
+    </article>
+
+  </div><!-- /.cards-grid -->
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════ REFERENCES ═══════════════ -->
+  <div class="section-label">แหล่งอ้างอิง</div>
+
+  <section class="references-section">
+    <h2>แหล่งอ้างอิงทั้งหมด</h2>
+    <ul class="ref-list">
+      <li>
+        <span class="ref-num">1.</span>
+        <a href="https://fortune.com/2026/03/26/anthropic-says-testing-mythos-powerful-new-ai-model-after-data-leak-reveals-its-existence-step-change-in-capabilities/" target="_blank" rel="noopener">
+          Fortune: Anthropic confirms Mythos — 'step change' AI model exposed in data leak
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">2.</span>
+        <a href="https://fortune.com/2026/03/27/anthropic-leaked-ai-mythos-cybersecurity-risk/" target="_blank" rel="noopener">
+          Fortune: Mythos poses 'unprecedented' cybersecurity risks, leaked docs reveal
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">3.</span>
+        <a href="https://www.cnbc.com/video/2026/03/27/anthropic-eyes-october-ipo---reports.html" target="_blank" rel="noopener">
+          CNBC: Anthropic eyes October IPO — reports (Bloomberg, $60B+)
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">4.</span>
+        <a href="https://claude.com/blog/dispatch-and-computer-use" target="_blank" rel="noopener">
+          Anthropic Blog: Put Claude to work on your computer (Dispatch + Computer Use)
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">5.</span>
+        <a href="https://techcrunch.com/2026/03/26/anthropic-wins-injunction-against-trump-administration-over-defense-department-saga/" target="_blank" rel="noopener">
+          TechCrunch: Anthropic wins injunction against Trump administration — DOD saga
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">6.</span>
+        <a href="https://www.anthropic.com/news/claude-partner-network" target="_blank" rel="noopener">
+          Anthropic: Claude Partner Network — $100M investment for enterprise AI
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">7.</span>
+        <a href="https://claude.com/blog/cowork-research-preview" target="_blank" rel="noopener">
+          Anthropic Blog: Introducing Cowork — Research Preview for desktop knowledge work
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">8.</span>
+        <a href="https://techcrunch.com/2026/03/24/anthropic-hands-claude-code-more-control-but-keeps-it-on-a-leash/" target="_blank" rel="noopener">
+          TechCrunch: Anthropic hands Claude Code more control — Auto Mode launch
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">9.</span>
+        <a href="https://newsroom.accenture.com/news/2026/accenture-and-anthropic-team-to-help-organizations-secure-scale-ai-driven-cybersecurity-operations" target="_blank" rel="noopener">
+          Accenture Newsroom: Accenture &amp; Anthropic launch Cyber.AI cybersecurity platform
+        </a>
+      </li>
+      <li>
+        <span class="ref-num">10.</span>
+        <a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">
+          Anthropic Research: Economic Index March 2026 — Learning curves &amp; productivity
+        </a>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  จัดทำโดย Claude · Anthropic &amp; Claude News Report · มีนาคม 2026
+</footer>
+
+</body>
+</html>
